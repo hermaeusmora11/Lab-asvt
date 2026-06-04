@@ -4,8 +4,7 @@
 #include <stdio.h>
 
 int main() {
-    double roots[2];
-    int count;
+    double roots[2];    int count;
 
     count = solve_quadratic(0, 1, 1, roots);
     assert(count == -1);
@@ -28,7 +27,11 @@ int main() {
     assert(fabs(roots[1] - 3e-4) < 1e-4);
 
     count = solve_quadratic(1, -1e10, -1, roots);
+    printf("%.20lf\n", roots[0]);
+    printf("%.20lf\n", roots[1]);
+
     assert(count == 2);
+
     assert(fabs(roots[0] + 1e-10) < 1e-11);
     assert(fabs(roots[1] - 1e10) < 1e-1);
 
