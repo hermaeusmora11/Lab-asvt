@@ -21,7 +21,8 @@ format-check:
 	find . -name "*.c" -o -name "*.h" | xargs clang-format --dry-run --Werror
 
 test:
-	$(CC) $(CFLAGS) $(TEST_SRC) $(LIB_SRC) -o $(TEST_OUT) -lm
-	./$(TEST_OUT)
+	@for test_file in $(TEST_SRC); do \
+		$(CC) $(CFLAGS) $$test_file $(LIB_SRC) -o $(TEST_OUT) -lm && ./$(TEST_OUT) || exit 1; \
+	done
 
 .PHONY: all clean format format-check test
