@@ -1,39 +1,37 @@
 #include "quadratic.h"
 #include <math.h>
 
-int solve_quadratic(double a, double b, double c, double roots[2]) {
-    const double EPS = 1e-12;
-
-    if (fabs(a) < EPS) {
+int solve_quadratic(double a, double b, double c, double *roots) {
+    if (fabs(a) < 1e-15) {
         return -1;
     }
 
-    double d = b * b - 4 * a * c;
+    const double EPS = 1e-7;
+    double D = b * b - 4.0 * a * c;
 
-    if (fabs(d) < EPS) {
-        roots[0] = -b / (2 * a);
-        return 1;
-    }
-
-    if (d < 0) {
+    if (D < -EPS) {
         return 0;
-    }
-
-    double sqrt_d = sqrt(d);
-
-    if (b > 0) {
-        roots[0] = (-b - sqrt_d) / (2 * a);
-        roots[1] = (2 * c) / (-b - sqrt_d);
+    } else if (D < EPS) {
+        double root = -b / (2.0 * a);
+        if (fabs(root) < EPS)
+            root = 0.0;
+        roots[0] = root;
+        return 1;
     } else {
-        roots[0] = (2 * c) / (-b + sqrt_d);
-        roots[1] = (-b + sqrt_d) / (2 * a);
-    }
+        double sign_b = (b >= 0) ? 1.0 : -1.0;
+        double q = -0.5 * (b + sign_b * sqrt(D));
 
-    if (roots[0] > roots[1]) {
-        double tmp = roots[0];
-        roots[0] = roots[1];
-        roots[1] = tmp;
-    }
+        double x1 = q / a;
+        double x2 = c / q;
 
-    return 2;
+        if (x1 > x2) {
+            double temp = x1;
+            x1 = x2;
+            x2 = temp;
+        }
+
+        roots[0] = x1;
+        roots[1] = x2;
+        return 2;
+    }
 }
