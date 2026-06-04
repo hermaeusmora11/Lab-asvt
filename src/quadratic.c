@@ -20,7 +20,7 @@ int solve_quadratic(double a, double b, double c, double roots[2]) {
     }
 
     double sqrt_d = sqrt(d);
-    
+
     if (b > 0) {
         roots[0] = (-b - sqrt_d) / (2 * a);
         roots[1] = (2 * c) / (-b - sqrt_d);
@@ -28,12 +28,12 @@ int solve_quadratic(double a, double b, double c, double roots[2]) {
         roots[0] = (2 * c) / (-b + sqrt_d);
         roots[1] = (-b + sqrt_d) / (2 * a);
     }
-    
+
     if (roots[0] > roots[1]) {
         double tmp = roots[0];
         roots[0] = roots[1];
         roots[1] = tmp;
     }
-    
+
     return 2;
 }

@@ -4,7 +4,8 @@
 #include <stdio.h>
 
 int main() {
-    double roots[2];    int count;
+    double roots[2];
+    int count;
 
     count = solve_quadratic(0, 1, 1, roots);
     assert(count == -1);
